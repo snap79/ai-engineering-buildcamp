@@ -1,0 +1,312 @@
+[
+  {
+    "input": {
+      "question": "What are Dummy metrics used for?",
+      "reference_answer": "Use these Metics to get the quality of a dummy model created on the same data (based on heuristics). You can compare your model quality to verify that it's better than random. These Metrics serve as a baseline in automated testing.",
+      "line_number_start": 158,
+      "line_number_end": 158,
+      "question_type": "context_assumer",
+      "filename": "metrics/all_metrics.mdx"
+    },
+    "rag_response": {
+      "answer": "Dummy metrics are used to establish a baseline for comparison against the quality of a model. They provide insights into how well a model performs relative to a random or heuristic-based approach, essentially helping to gauge whether your model offers improvement over a basic method. Specifically, dummy metrics calculate metrics like accuracy, precision, recall, and F1-score for a simplistic model that does not employ sophisticated methods based on actual data patterns.",
+      "references": [
+        {
+          "file_path": "metrics/all_metrics.mdx",
+          "explanation": "Details about various metrics, including dummy metrics and their uses."
+        },
+        {
+          "file_path": "metrics/explainer_classification.mdx",
+          "explanation": "Explains classification metrics including dummy metrics."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The information regarding dummy metrics was sourced from credible metric documentation that specifies their role as baseline comparisons in automated testing.",
+      "answer_type": "explanation",
+      "followup_questions": [
+        "Can you provide examples of dummy metrics?",
+        "How are dummy metrics calculated?"
+      ],
+      "checks": [
+        {
+          "rule": "All information must come from the documentation",
+          "passed": true,
+          "explanation": "The answer is based entirely on retrieved documentation about metrics."
+        },
+        {
+          "rule": "No assumptions or outside knowledge should be included",
+          "passed": true,
+          "explanation": "The response does not include external information."
+        },
+        {
+          "rule": "Answer must be comprehensive and relevant to the user's query",
+          "passed": true,
+          "explanation": "The answer effectively addresses the use of dummy metrics."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"Dummy metrics\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/all_metrics.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/explainer_classification.mdx\"}"
+      }
+    ],
+    "cost": 0.0026625000000000004
+  },
+  {
+    "input": {
+      "question": "Need a quick way to get reports for my evaluations. How?",
+      "reference_answer": "Once you have defined what you are evaluating, you can group all your evals in a **Report** to summarize the results across multiple tested inputs.",
+      "line_number_start": 272,
+      "line_number_end": 272,
+      "question_type": "hurried_developer",
+      "filename": "examples/LLM_rag_evals.mdx"
+    },
+    "rag_response": {
+      "answer": "To generate reports for your evaluations, you can follow these steps:\n\n1. **Create Descriptors**: Descriptors are used to evaluate text data. You can import the necessary modules and create a dataset with descriptors that compute scores or labels for each row.\n   ```python\n   from evidently import Dataset, DataDefinition, Report\n   from evidently.descriptors import Sentiment, TextLength, IncludesWords\n   \n   eval_dataset = Dataset.from_pandas(\n       df,\n       data_definition=DataDefinition(text_columns=[\"question\", \"answer\"]),\n       descriptors=[\n           Sentiment(\"answer\", alias=\"Sentiment\"),\n           TextLength(\"answer\", alias=\"Length\"),\n           IncludesWords(\"answer\", words_list=[\"sorry\", \"apologize\"], alias=\"Denials\"),\n       ]\n   )\n   ```\n\n2. **Generate the Report**: Use the `Report` object to summarize the results. You can utilize built-in presets like `TextEvals` to create a report more conveniently:\n   ```python\n   report = Report([\n       TextEvals()\n   ])\n   my_eval = report.run(eval_dataset)\n   ```\n\n3. **Export Results**: The report can be viewed in Python or exported in various formats (HTML, JSON, etc.) for sharing or further analysis. Here\u2019s how to export as a JSON:\n   ```python\n   my_eval.json()\n   ```\n\nBy following these steps, you'll be able to effectively generate and manage reports based on your evaluations.",
+      "references": [
+        {
+          "file_path": "metrics/introduction.mdx",
+          "explanation": "Provides an overview of evaluations and core concepts for generating reports."
+        },
+        {
+          "file_path": "docs/library/descriptors.mdx",
+          "explanation": "Details on how to create and utilize descriptors for different types of evaluations."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The answer is based on direct instructions from the documentation on generating evaluations and reports.",
+      "answer_type": "how-to",
+      "followup_questions": [
+        "What types of evaluations are available?",
+        "Can I customize the reports further?"
+      ],
+      "checks": [
+        {
+          "rule": "Answer is based on the documentation",
+          "passed": true,
+          "explanation": "The response synthesizes information directly from the document."
+        },
+        {
+          "rule": "Instructions are clear and actionable",
+          "passed": true,
+          "explanation": "The steps to generate reports are clearly outlined."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"get reports for evaluations\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/introduction.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/library/descriptors.mdx\"}"
+      }
+    ],
+    "cost": 0.0012621
+  },
+  {
+    "input": {
+      "question": "What outputs can I expect from the evaluation results?",
+      "reference_answer": "You can get raw either metrics or pass/fail test results.",
+      "line_number_start": 17,
+      "line_number_end": 17,
+      "question_type": "hurried_developer",
+      "filename": "docs/library/overview.mdx"
+    },
+    "rag_response": {
+      "answer": "When evaluating results, you can expect the following outputs:\n\n1. **Report**: A comprehensive summary of metrics with visuals, which can also include pass/fail results through an optional Test Suite, depending on the conditions set during the evaluation.\n\n2. **Visual and Interactive Summaries**: You can view these Reports in an interactive format in platforms such as Jupyter notebook, where the outputs can be rendered inline.\n\n3. **Export Formats**: Evaluation results can be exported in various formats, including:\n   - **HTML**: Interactive visual reports that can be opened in a browser.\n   - **JSON**: For easy storage and export to other systems. This can be saved or viewed programmatically in Python.\n   - **Python Dictionary**: Provides structured output suitable for integration into automated workflows or data pipelines.\n\n4. **Comparison**: Multiple evaluations can be compared side by side to analyze performance and quality differences across different model versions or configurations.\n\n5. **Tracking**: Results over time can be visualized in a Dashboard, allowing for tracking performance and improvements based on multiple evaluation reports.\n\nThese outputs allow users to thoroughly analyze the performance and behavior of their models.",
+      "references": [
+        {
+          "file_path": "docs/platform/evals_explore.mdx",
+          "explanation": "Details the evaluation results and how to access and visualize them."
+        },
+        {
+          "file_path": "docs/library/output_formats.mdx",
+          "explanation": "Explains various formats for exporting evaluation results and how to generate these outputs."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The information synthesizes key outputs from the evaluation results as detailed in the documentation, covering various formats and functionalities.",
+      "answer_type": "explanation",
+      "followup_questions": [
+        "What are the different evaluation metrics available?",
+        "How do I access the evaluation reports?"
+      ],
+      "checks": [
+        {
+          "rule": "The answer should be based solely on the documentation.",
+          "passed": true,
+          "explanation": "The response is entirely derived from the provided documentation."
+        },
+        {
+          "rule": "All relevant details must be included in the answer.",
+          "passed": true,
+          "explanation": "The answer comprehensively covers expected outputs from the evaluation results."
+        },
+        {
+          "rule": "Provide citations for referenced content.",
+          "passed": true,
+          "explanation": "Proper references to the relevant documentation sections are included."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"evaluation results outputs\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/platform/evals_explore.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/library/output_formats.mdx\"}"
+      }
+    ],
+    "cost": 0.00089595
+  },
+  {
+    "input": {
+      "question": "I'm trying to create a dashboard but I don't understand what a monitoring Panel is. Can someone explain?",
+      "reference_answer": "A monitoring Panel is an individual plot or counter on the Monitoring Dashboard. You can add multiple Panels and organize them by Tabs. You can customize Panel type, values shown, titles and legends.",
+      "line_number_start": 5,
+      "line_number_end": 7,
+      "question_type": "frustrated_beginner",
+      "filename": "docs/platform/dashboard_panel_types.mdx"
+    },
+    "rag_response": {
+      "answer": "A **monitoring Panel** is an individual plot or counter displayed on the Monitoring Dashboard. It allows users to visualize and track important metrics related to their AI systems. Here are the key aspects:\n\n1. **Types of Panels**:\n   - **Metric Panels**: Show specific values from reports over time. For example, you can visualize the mean, max, or min of certain metrics.\n   - **Test Panels**: Indicate the pass/fail outcomes of tests over time.\n   - **Distribution Panels**: Illustrate how certain values or categories change over time.\n\n2. **Customization**: You can configure each panel's type, displayed values, titles, and legends. Multiple panels can be organized into tabs for better navigation.\n\n3. **Functionality**: When setting up a panel, you select a specific metric or test from your reports. This allows you to pull in real-time data from various reports associated with your project, and you can filter this data using tags if needed. \n\n4. **Example Uses**: Panels can be used to compare metrics of different models, track testing outcomes, and visualize distributions of data points over time.\n\nIn summary, monitoring panels are crucial for effective monitoring and evaluation of machine learning models, providing insights directly on your dashboard.",
+      "references": [
+        {
+          "file_path": "docs/platform/dashboard_panel_types.mdx",
+          "explanation": "Details the structure and types of monitoring panels available."
+        },
+        {
+          "file_path": "docs/platform/monitoring_overview.mdx",
+          "explanation": "Provides a general overview of monitoring functions, including panels."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The information directly addresses the user query by clearly defining what a monitoring panel is and its purpose in a dashboard.",
+      "answer_type": "explanation",
+      "followup_questions": [
+        "What are some examples of metrics I can track with a monitoring panel?",
+        "How do I add a monitoring panel to my dashboard?"
+      ],
+      "checks": [
+        {
+          "rule": "The answer is fact-based and uses documentation as references.",
+          "passed": true,
+          "explanation": "The answer is derived from official documentation that explains monitoring panels."
+        },
+        {
+          "rule": "Provide a clear and concise definition.",
+          "passed": true,
+          "explanation": "The definition provided is straightforward and includes essential details about monitoring panels."
+        },
+        {
+          "rule": "Include relevant examples or use cases.",
+          "passed": true,
+          "explanation": "The summary includes examples of different types of panels and their uses."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"monitoring panel\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/platform/dashboard_panel_types.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/platform/monitoring_overview.mdx\"}"
+      }
+    ],
+    "cost": 0.00179475
+  },
+  {
+    "input": {
+      "question": "Can you explain how F Beta works? I need to know its significance.",
+      "reference_answer": "The F Beta score at K combines precision and recall into a single value, providing a balanced measure of a recommendation or ranking system's performance.",
+      "line_number_start": 45,
+      "line_number_end": 45,
+      "question_type": "direct_inquirer",
+      "filename": "metrics/explainer_recsys.mdx"
+    },
+    "rag_response": {
+      "answer": "### F Beta Metric Overview\n\n**F Beta** score is a crucial metric in evaluating the performance of recommendation systems, ranking tasks, and classification tasks. It combines the precision and recall of a model into a single score, providing a useful overview of its performance.\n\n### Formula\nThe F Beta score is calculated using the formula:\n\n$$F_{\\beta} = \\frac{(1 + \\beta^2) \\times \\text{Precision} \\times \\text{Recall}}{(\\beta^2 \\times \\text{Precision}) + \\text{Recall}}$$\n\n- **Precision** measures the accuracy of the positive predictions made by the model, while **Recall** assesses the ability of the model to capture all the relevant instances.\n- The parameter \\(\\beta\\) determines the weight given to recall relative to precision. For instance:\n  - \\(\\beta > 1\\) favors recall.\n  - \\(\\beta < 1\\) favors precision.\n  - \\(\\beta = 1\\) balances both, resulting in the F1 score.\n\n### Significance\n1. **Balanced Performance Measurement**: The F Beta score allows for a holistic assessment of model performance by encapsulating both precision and recall. This is especially useful in scenarios where false negatives are deemed more critical (high recall scenarios) or where false positives are more detrimental (high precision scenarios).\n2. **Tailored Performance Evaluation**: By adjusting \\(\\beta\\), practitioners can tune the metric to focus on the aspect of performance that is most relevant to the task at hand. For example, in medical diagnosis, higher recall may be prioritized to ensure that as many positive cases as possible are captured.\n3. **Interpretable Score Range**: The score ranges from 0 to 1, where higher values indicate better performance. This makes it easy to interpret and communicate the effectiveness of the model.\n4. **Widely Used in Multiple Domains**: The F Beta score is recognized across various domains, including information retrieval, machine learning, and data sciences, thus standardizing performance evaluations across different applications.",
+      "references": [
+        {
+          "file_path": "metrics/explainer_recsys.mdx",
+          "explanation": "Provides an explanation of F Beta score and its significance in recommender systems."
+        },
+        {
+          "file_path": "metrics/all_metrics.mdx",
+          "explanation": "Discusses various metrics including F Beta and its importance in evaluating model performance."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The answer is based directly on detailed explanations found in the documentation regarding the F Beta metric and its significance.",
+      "answer_type": "explanation",
+      "followup_questions": [
+        "Can you provide examples of F Beta usage?",
+        "What is the difference between F1 score and F Beta?"
+      ],
+      "checks": [
+        {
+          "rule": "Use only knowledge from the documentation",
+          "passed": true,
+          "explanation": "The response exclusively references documented metrics."
+        },
+        {
+          "rule": "Clearly explain the topic",
+          "passed": true,
+          "explanation": "The function and significance of the F Beta metric are clearly articulated."
+        },
+        {
+          "rule": "Provide relevant references",
+          "passed": true,
+          "explanation": "Cited relevant documentations that elaborate on F Beta."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"F Beta significance\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/explainer_recsys.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/all_metrics.mdx\"}"
+      }
+    ],
+    "cost": 0.0028189499999999998
+  }
+]

@@ -1,0 +1,9 @@
+question,group,type
+"How do I set up LLM as a judge?","LLM evaluation","direct"
+"I want to evaluate my chatbot responses","LLM evaluation","vague"
+"What metrics are available?","Metrics and descriptors","broad"
+"How do I export a report as HTML?","Reports and output","direct"
+"How do I add a panel to my dashboard?","Dashboards and panels","direct"
+"How do I set up alerts?","Monitoring and alerts","direct"
+"How do I train a random forest model?","Out of scope","related"
+"What is the Queen's Gambit in chess?","Out of scope","unrelated"

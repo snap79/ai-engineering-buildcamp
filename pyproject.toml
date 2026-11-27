@@ -36,6 +36,7 @@ members = [
     "03-agents/04-mcp/faq-mcp",
     "03-agents/03-mcp/pydantic-mcp-client",
     "04-duckdb-sql-homework",
+    "06-recipe-evaluation-homework",
 ]
 
 [dependency-groups]

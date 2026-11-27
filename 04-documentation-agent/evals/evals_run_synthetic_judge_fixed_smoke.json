@@ -1,0 +1,222 @@
+[
+  {
+    "input": {
+      "question": "What about the CompletenessLLMEval? How does that work?",
+      "reference_answer": "<ul><li>Determines whether the response fully uses the information provided in the context.</li><li>Returns a label (COMPLETE or INCOMPLETE) or a score.</li><li>Run over the \"response\" column and pass the `context` column as a parameter.</li><li>Example: `CompletenessLLMEval(\"Response\", context=\"Context\")`</li></ul>",
+      "line_number_start": 90,
+      "line_number_end": 90,
+      "question_type": "context_assumer",
+      "filename": "metrics/all_descriptors.mdx"
+    },
+    "rag_response": {
+      "answer": "The **CompletenessLLMEval** is an evaluation metric that determines whether a generated response fully utilizes the information provided in a given context. It can return a label indicating the result\u2014either **COMPLETE** or **INCOMPLETE**\u2014or a numerical score.\n\n### How It Works:\n- **Input Requirements**: You run this evaluation over the \"response\" column and provide the \"context\" column as a parameter.\n- **Example Usage**: The function can be invoked in your code using the following syntax:\n  ```python\n  CompletenessLLMEval(\"Response\", context=\"Context\")\n  ```\n\n### Optional Parameters:\n- You can specify additional optional parameters such as `alias`, `provider`, and `model` for customization.\n\n### Summary:\nCompletenessLLMEval helps assess the thoroughness of a response based on the available context, allowing users to gauge the effectiveness of language model outputs in utilizing relevant information from given data.",
+      "references": [
+        {
+          "file_path": "metrics/all_descriptors.mdx",
+          "explanation": "Provided detailed information about CompletenessLLMEval and its functionalities."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The answer is based directly on the specific details provided in the documentation, particularly about the CompletenessLLMEval metric.",
+      "answer_type": "explanation",
+      "followup_questions": [
+        "Can you provide more details on how to use CompletenessLLMEval in specific scenarios?",
+        "What are the other evaluation metrics available in this context?"
+      ],
+      "checks": [
+        {
+          "rule": "Provided answer is based solely on the documentation.",
+          "passed": true,
+          "explanation": "The answer includes only information found in the documentation."
+        },
+        {
+          "rule": "Answer clearly explains the function and usage.",
+          "passed": true,
+          "explanation": "The answer includes a clear explanation of what CompletenessLLMEval does and how to use it."
+        },
+        {
+          "rule": "Includes relevant examples for clarity.",
+          "passed": true,
+          "explanation": "Provided an example of how to use CompletenessLLMEval."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"CompletenessLLMEval\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/all_descriptors.mdx\"}"
+      }
+    ],
+    "cost": 0.0014207999999999998,
+    "judge_answer_correctness": {
+      "reasoning": "The agent's answer conveys all the key information found in the reference answer. It explains that CompletenessLLMEval determines whether a response fully utilizes context information, and it mentions the possible outputs (COMPLETE, INCOMPLETE, or a score). The running of the evaluation over the 'response' column while passing the 'context' column as a parameter is included, along with an example of code usage, which matches the reference. While the agent's answer includes additional information about optional parameters and a summary that are not present in the reference, it does not omit any core details, thus qualifying as 'good'.",
+      "score": "good"
+    },
+    "judge_instruction_following": {
+      "reasoning": "The agent conducted an appropriate search for 'CompletenessLLMEval,' specifically targeting the relevant documentation. It successfully retrieved a document with details about the function, providing a clear explanation and a practical example based on this information. No code was copied verbatim, examples were tailored to the user's context, and the formatting followed Markdown standards. Overall, the agent adhered to instructions effectively.",
+      "score": "good"
+    },
+    "judge_trajectory": {
+      "reasoning": "The agent made one relevant search call for 'CompletenessLLMEval,' retrieving a file that presumably contains information about it. The content in the retrieved file was directly applicable to the user's question about the metric's functionality. The agent did not utilize any redundant calls or search for irrelevant queries, and there were no unnecessary tool calls. The workflow followed was appropriate, with only one search and one file retrieval. Thus, it was efficient overall.",
+      "score": "good",
+      "suggestion": "none"
+    }
+  },
+  {
+    "input": {
+      "question": "Um, how can I tell if a feature is almost empty or constant? What does that even mean?",
+      "reference_answer": "It also shows the share of almost empty and almost constant features. This applies to cases when 95% or more features are missing or constant.",
+      "line_number_start": 3,
+      "line_number_end": 3,
+      "question_type": "frustrated_beginner",
+      "filename": "metrics/explainer_data_stats.mdx"
+    },
+    "rag_response": {
+      "answer": "A feature is considered **almost empty** or **almost constant** when 95% or more of its values are missing or constant, respectively. This usually indicates that the feature contributes little to no variability to the dataset and may not be useful for analysis or modeling.\n\n1. **Almost Empty Features**: These are features that have a high proportion of missing values. If a feature is almost empty, it may lack informative content, making it less valuable for predictive modeling.\n   \n2. **Almost Constant Features**: These are features where the majority of the values are the same (i.e., constant). They do not provide useful variation or signal for the modeling process.\n\nIn data analysis, identifying these features is crucial since they can negatively impact model performance, lead to overfitting, or waste computational resources. Tools often include summary statistics that indicate the percentage of such features in your dataset, enabling better feature selection and data cleaning strategies.",
+      "references": [
+        {
+          "file_path": "metrics/explainer_data_stats.mdx",
+          "explanation": "This document explains the definitions of almost empty and almost constant features, along with their implications."
+        },
+        {
+          "file_path": "metrics/explainer_regression.mdx",
+          "explanation": "Provides insight into statistics related to feature quality, including handling of empty and constant features."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The answer is based on documented definitions and implications of almost empty and constant features, directly supported by content retrieved from the documentation.",
+      "answer_type": "explanation",
+      "followup_questions": [
+        "What should I do with almost empty or constant features?",
+        "How can I identify these features in my dataset?"
+      ],
+      "checks": [
+        {
+          "rule": "Use only facts found in the documentation",
+          "passed": true,
+          "explanation": "All information provided is directly sourced from the documentation."
+        },
+        {
+          "rule": "Do not introduce outside knowledge or assumptions",
+          "passed": true,
+          "explanation": "The answer stays entirely within the context of the provided documentation."
+        },
+        {
+          "rule": "Answer the user's question clearly and concisely",
+          "passed": true,
+          "explanation": "The answer explains both concepts clearly and uses relevant information."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"feature almost empty constant\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/explainer_data_stats.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/explainer_regression.mdx\"}"
+      }
+    ],
+    "cost": 0.00166455,
+    "judge_answer_correctness": {
+      "reasoning": "The agent's answer accurately conveys the core information from the reference answer, stating that a feature is considered almost empty or constant when 95% or more of its values are missing or constant. It elaborates on the implications of such features and expands on what almost empty and almost constant mean, which aligns with the context of assessing feature utility in data analysis. Therefore, the agent's answer includes all essential points from the reference answer and provides additional relevant information.",
+      "score": "good"
+    },
+    "judge_instruction_following": {
+      "reasoning": "The agent followed the instructions fairly well by searching for relevant documentation regarding the concepts of 'almost empty' and 'almost constant' features. However, it failed to provide any Python code examples or practical code related to the user\u2019s question, despite the instruction to include such examples when available. Additionally, it did not tailor the answer to any specific context or code the user might have provided, which could have helped make the answer more relevant. Thus, while the explanation is informative, it misses crucial aspects of the prompt, specifically around including practical examples and adapting to user context. Therefore, the evaluation is 'bad.'",
+      "score": "bad"
+    },
+    "judge_trajectory": {
+      "reasoning": "The search query was relevant and targeted towards understanding features that are almost empty or constant. The agent performed an initial search and retrieved two files relevant to data metrics and regression, which likely provided the correct context for the definitions needed. However, there could be concerns regarding the necessity of accessing both files, as one file might have sufficed depending on their content, leading to a possible redundancy in fetching both. The agent synthesized the answer effectively based on the retrieved information. Overall, while the trajectory followed guidelines, accessing multiple files for potentially similar content and possibly lacking a more concise approach indicates a slight inefficiency.",
+      "score": "bad",
+      "suggestion": "Consider refining the search to target specific concepts more directly or check if one file could comprehensively cover the necessary details, thus reducing tool calls."
+    }
+  },
+  {
+    "input": {
+      "question": "Can you tell me what descriptors are? I keep seeing that term here.",
+      "reference_answer": "Descriptors are properties of your data that can be measured. In this context, they're used to evaluate responses based on criteria like length and correctness.",
+      "line_number_start": 304,
+      "line_number_end": 304,
+      "question_type": "context_assumer",
+      "filename": "examples/LLM_regression_testing.mdx"
+    },
+    "rag_response": {
+      "answer": "**Descriptors** are a universal interface used to evaluate text data, such as inputs and outputs from Language Learning Models (LLMs). Each descriptor computes a score or label for every row in your dataset, making them suited for various evaluations, including statistical measurements and more nuanced assessments like sentiment analysis.\n\n### Key Points about Descriptors:\n1. **Functionality**: Descriptors can analyze aspects of the text, such as sentiment, length, specific word inclusion, and even create custom evaluations using Python or LLM prompts.\n2. **Combining Descriptors**: Users can combine multiple descriptors, applying optional pass/fail checks based on specific conditions, such as whether the sentiment is positive or the text length adheres to a specified limit.\n3. **Built-in and Custom Options**: Users can leverage built-in descriptors for common evaluations or create custom descriptors tailored to their specific needs.\n4. **Reporting**: After evaluations, results can be summarized in reports, which capture relevant statistics and distributions across descriptors.\n\n### Examples of Descriptors Include:\n- **Sentiment**: Evaluates the emotional tone of the text.\n- **TextLength**: Measures the length of the text.\n- **IncludesWords**: Checks if certain words or phrases are present in the text.\n\nDescriptors play a vital role in text evaluation workflows, providing insights necessary for data analysis and machine learning applications.",
+      "references": [
+        {
+          "file_path": "docs/library/descriptors.mdx",
+          "explanation": "Provides a comprehensive overview of how descriptors work within the evaluation framework, including their definition and use cases."
+        },
+        {
+          "file_path": "metrics/all_descriptors.mdx",
+          "explanation": "Details on the various built-in descriptors available for text evaluation."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The answer is derived from detailed descriptions of descriptors found in the documentation, ensuring high relevance and accuracy.",
+      "answer_type": "explanation",
+      "followup_questions": [
+        "What are the different types of descriptors?",
+        "How can I create custom descriptors?"
+      ],
+      "checks": [
+        {
+          "rule": "The response should define descriptors based on documentation.",
+          "passed": true,
+          "explanation": "The definition and functionalities were accurately summarized from the documentation."
+        },
+        {
+          "rule": "The answer should not introduce outside knowledge.",
+          "passed": true,
+          "explanation": "The content was strictly based on documented information about descriptors."
+        },
+        {
+          "rule": "Include references to documents used.",
+          "passed": true,
+          "explanation": "References to relevant documents were included."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"descriptors\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/library/descriptors.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"metrics/all_descriptors.mdx\"}"
+      }
+    ],
+    "cost": 0.00204555,
+    "judge_answer_correctness": {
+      "reasoning": "The agent's answer expands the definition of descriptors significantly beyond what the reference answer provides, focusing on their application and functionality in evaluating text data. While it describes how descriptors are properties and can be measured (e.g., through sentiment analysis, length), it introduces additional concepts that were not mentioned in the reference answer. However, it still conveys the main idea that descriptors are used to evaluate responses based on measurable criteria, similar to how the reference answer describes their use in evaluating length and correctness. Therefore, while the agent's response is wider in scope, it still encapsulates the essence of what descriptors are, thus semantically containing the reference answer.",
+      "score": "good"
+    },
+    "judge_instruction_following": {
+      "reasoning": "The agent followed its instructions well. It performed an initial search for relevant information regarding 'descriptors,' and retrieved information from the documentation, synthesizing a clear answer that accurately defined descriptors and illustrated their functionalities. The agent adhered to the requirement of not introducing outside information and ensured all content was relevant to the user's inquiry. References to the documents used were included as required. Overall, it adhered to the rules and provided a well-structured response.",
+      "score": "good"
+    },
+    "judge_trajectory": {
+      "reasoning": "The agent made an initial search for 'descriptors', which is relevant. In the second step, it retrieved files that should provide comprehensive information about descriptors. However, the agent made two get_file calls when only one would have sufficed after the initial search; ideally, the first file retrieved should have contained all the needed information. Therefore, there was redundancy in calling get_file for a second file about descriptors. The answer synthesis was good and relevant, but the trajectory could have been more efficient by limiting to one retrieval after the search.",
+      "score": "bad",
+      "suggestion": "Reduce to one get_file call after the initial search to make it more efficient."
+    }
+  }
+]

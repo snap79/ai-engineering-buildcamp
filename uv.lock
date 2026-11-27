@@ -13,6 +13,7 @@ resolution-markers = [
 [manifest]
 members = [
     "04-duckdb-sql-homework",
+    "06-recipe-evaluation-homework",
     "ai-engineering-buildcamp",
     "pydantic-mcp-client",
 ]
@@ -42,6 +43,21 @@ requires-dist = [
 dev = [
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-asyncio", specifier = ">=1.4.0" },
+]
+
+[[package]]
+name = "06-recipe-evaluation-homework"
+version = "0.1.0"
+source = { editable = "06-recipe-evaluation-homework" }
+dependencies = [
+    { name = "minsearch" },
+    { name = "pydantic-ai" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "minsearch", specifier = ">=0.2.0" },
+    { name = "pydantic-ai", specifier = ">=2.54.0" },
 ]
 
 [[package]]

@@ -1,0 +1,64 @@
+[
+  {
+    "input": {
+      "question": "How do I set up LLM as a judge?",
+      "group": "LLM evaluation",
+      "type": "direct"
+    },
+    "rag_response": {
+      "answer": "To set up an LLM as a judge, follow these steps:\n\n### 1. Installation and Setup\n- Install the Evidently library:\n  ```python\n  pip install evidently\n  ```\n- Import necessary modules:\n  ```python\n  import pandas as pd\n  import numpy as np\n  from evidently import Dataset, DataDefinition, Report\n  from evidently.llm.templates import BinaryClassificationPromptTemplate\n  ```\n- Make sure to have your OpenAI API key ready:\n  ```python\n  import os\n  os.environ[\"OPENAI_API_KEY\"] = \"YOUR_KEY\"\n  ```\n\n### 2. Create an Evaluation Dataset\n- Prepare your dataset containing the inputs, approved responses, and new responses. Here's an example of how to create a toy dataset:\n   ```python\n   data = [\n       [\"Hi, how do I reset my password?\", \"To reset your password, click on 'Forgot Password'...\"],\n       ...\n   ]\n   columns = [\"question\", \"target_response\", \"new_response\", \"label\"]\n   golden_dataset = pd.DataFrame(data, columns=columns)\n   ``` \n- Map the dataset structure:\n   ```python\n   definition = DataDefinition(text_columns=[\"question\", \"target_response\", \"new_response\"], categorical_columns=[\"label\"])\n   eval_dataset = Dataset.from_pandas(golden_dataset, data_definition=definition)\n   ```\n\n### 3. Configure the LLM Judge\n- Create a prompt template for correctness evaluation:\n   ```python\n   correctness = BinaryClassificationPromptTemplate(\n           criteria=\"An ANSWER is correct when it matches the REFERENCE in all facts...\",\n           target_category=\"incorrect\",\n           non_target_category=\"correct\",\n           include_reasoning=True,\n           pre_messages=[(\"system\", \"You are an expert evaluator...\")]\n   )\n   ```\n- Add the descriptor to your dataset:\n   ```python\n   eval_dataset.add_descriptors([\n       LLMEval(\"new_response\", template=correctness, provider=\"openai\", model=\"gpt-4o-mini\", alias=\"Correctness\", additional_columns={\"target_response\": \"target_response\"})\n   ])\n   ```\n\n### 4. Evaluate Results\n- Generate a report:\n   ```python\n   report = Report([\n       TextEvals()\n   ])\n   my_eval = report.run(eval_dataset, None)\n   ```\n- You can preview the results in a DataFrame using:\n   ```python\n   eval_dataset.as_dataframe()\n   ```\n\n### 5. Additional Options\n- You can create a verbosity evaluator or use multiple evaluators by configuring additional prompts and descriptors similarly.\n- If you want to analyze how well your LLM performs, generate additional classification metrics using your labels and predictions.\n\nFor further details, refer to the [LLM judge documentation](https://www.evidentlyai.com/docs/metrics/customize_llm_judge).",
+      "references": [
+        {
+          "file_path": "examples/LLM_judge.mdx",
+          "explanation": "Provided detailed steps on setting up LLM as a judge, including dataset creation and evaluator configuration."
+        },
+        {
+          "file_path": "examples/LLM_jury.mdx",
+          "explanation": "Included alternative approaches for aggregating evaluations using multiple LLMs."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The answer is based on comprehensive and relevant segments from the retrieved documentation, covering the steps clearly and accurately.",
+      "answer_type": "how-to",
+      "followup_questions": [
+        "What types of evaluations can I perform with the LLM judge?",
+        "How can I refine the evaluation criteria for better accuracy?"
+      ],
+      "checks": [
+        {
+          "rule": "The answer includes clear and structured steps based on provided documentation.",
+          "passed": true,
+          "explanation": "Each step is outlined, covering installation, dataset creation, and evaluator configuration."
+        },
+        {
+          "rule": "The answer does not include any external knowledge or assumptions.",
+          "passed": true,
+          "explanation": "The response is strictly based on the documentation content."
+        },
+        {
+          "rule": "The answer references the appropriate documents used to develop the answer.",
+          "passed": true,
+          "explanation": "At least two relevant documents were referenced."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"set up LLM as a judge\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"examples/LLM_judge.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"examples/LLM_jury.mdx\"}"
+      }
+    ],
+    "cost": 0.0020988,
+    "label": "bad",
+    "comments": "The answer uses \"pip install evidently\" despite explicit instructions to use \"uv add evidently\"."
+  }
+]

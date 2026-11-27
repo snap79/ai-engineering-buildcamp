@@ -1,0 +1,78 @@
+question,llm_answer,human_label,human_comment,llm_label,llm_reasoning
+How do I set up LLM as a judge?,"To set up an LLM as a judge, follow these steps:
+
+### 1. Installation and Setup
+- Install the Evidently library:
+  ```python
+  pip install evidently
+  ```
+- Import necessary modules:
+  ```python
+  import pandas as pd
+  import numpy as np
+  from evidently import Dataset, DataDefinition, Report
+  from evidently.llm.templates import BinaryClassificationPromptTemplate
+  ```
+- Make sure to have your OpenAI API key ready:
+  ```python
+  import os
+  os.environ[""OPENAI_API_KEY""] = ""YOUR_KEY""
+  ```
+
+### 2. Create an Evaluation Dataset
+- Prepare your dataset containing the inputs, approved responses, and new responses. Here's an example of how to create a toy dataset:
+   ```python
+   data = [
+       [""Hi, how do I reset my password?"", ""To reset your password, click on 'Forgot Password'...""],
+       ...
+   ]
+   columns = [""question"", ""target_response"", ""new_response"", ""label""]
+   golden_dataset = pd.DataFrame(data, columns=columns)
+   ``` 
+- Map the dataset structure:
+   ```python
+   definition = DataDefinition(text_columns=[""question"", ""target_response"", ""new_response""], categorical_columns=[""label""])
+   eval_dataset = Dataset.from_pandas(golden_dataset, data_definition=definition)
+   ```
+
+### 3. Configure the LLM Judge
+- Create a prompt template for correctness evaluation:
+   ```python
+   correctness = BinaryClassificationPromptTemplate(
+           criteria=""An ANSWER is correct when it matches the REFERENCE in all facts..."",
+           target_category=""incorrect"",
+           non_target_category=""correct"",
+           include_reasoning=True,
+           pre_messages=[(""system"", ""You are an expert evaluator..."")]
+   )
+   ```
+- Add the descriptor to your dataset:
+   ```python
+   eval_dataset.add_descriptors([
+       LLMEval(""new_response"", template=correctness, provider=""openai"", model=""gpt-4o-mini"", alias=""Correctness"", additional_columns={""target_response"": ""target_response""})
+   ])
+   ```
+
+### 4. Evaluate Results
+- Generate a report:
+   ```python
+   report = Report([
+       TextEvals()
+   ])
+   my_eval = report.run(eval_dataset, None)
+   ```
+- You can preview the results in a DataFrame using:
+   ```python
+   eval_dataset.as_dataframe()
+   ```
+
+### 5. Additional Options
+- You can create a verbosity evaluator or use multiple evaluators by configuring additional prompts and descriptors similarly.
+- If you want to analyze how well your LLM performs, generate additional classification metrics using your labels and predictions.
+
+For further details, refer to the [LLM judge documentation](https://www.evidentlyai.com/docs/metrics/customize_llm_judge).",bad,"The answer uses ""pip install evidently"" despite explicit instructions to use ""uv add evidently"".",good,"1. The response provides a comprehensive step-by-step guide on setting up an LLM as a judge, thus accurately addressing the user's inquiry.
+2. The response does not contain any hallucination of features or integrations that are outside the provided Evidently documentation. 
+3. There is no off-topic content, and all instructions pertain specifically to Evidently and its capabilities.
+4. The response correctly specifies the use of the Evidently library throughout the instructions, maintaining clarity and usability in a coding context.
+5. The response follows a good markdown structure, making it easy to read and comprehend, with proper code formatting throughout and no broken symbols.
+Overall, the agent's response adheres to the good criteria and provides an accurate, detailed, and structured answer to the specific question."

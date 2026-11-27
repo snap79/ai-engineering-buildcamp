@@ -1,0 +1,65 @@
+[
+  {
+    "input": {
+      "question": "Tests with no heuristics - how to run that?",
+      "reference_answer": "Without reference, Tests use predefined rules:\n```Python\nmy_eval = report.run(eval_data_1, None) # no reference data\n```",
+      "line_number_start": 65,
+      "line_number_end": 69,
+      "question_type": "hurried_developer",
+      "filename": "docs/library/tests.mdx"
+    },
+    "rag_response": {
+      "answer": "To run tests without heuristics, you can utilize the following approach in your code:\n\n1. **Set Up Your Report:** First, import the necessary modules and create a `Report`. Ensure that you don't include any default heuristics by using only one dataset without a reference dataset. Use the following code snippet:\n   \n   ```python\n   from evidently import Report\n   from evidently.metrics import MissingValueCount, MinValue  \n   \n   report = Report([\n       MissingValueCount(column=\"Age\"),\n       MinValue(column=\"Age\"),\n   ])\n   ```\n\n2. **Run the Report:** When you run the report, do not pass a second dataset (the reference). This will default the tests to use predefined rules, with the expectation that certain metrics meet specific conditions:\n   \n   ```python\n   my_eval = report.run(eval_data_1, None)  # eval_data_1 is your current dataset\n   ```  \n\nThis will run tests and validate conditions using default criteria, such as checking for no missing values in the `Age` column, among other metrics.\n\n### Additional Information:\n- **Tests without heuristics** rely on predefined rules instead of comparison to a reference dataset. If you don't provide a reference dataset, the tests will generally expect ideal conditions (e.g., 0% missing values).\n- You can also define custom conditions if needed, but running without heuristics typically assumes default pass/fail criteria.  \n\nFor detailed guidance, you might check the documentation under the **Tests** section for more specifics on how to set up tests particularly focused on your needs.  \n\nIf you have any follow-up questions about specific test types or scenarios, feel free to ask!",
+      "references": [
+        {
+          "file_path": "docs/library/tests.mdx",
+          "explanation": "This document provides details on how to set up tests, including how to run them without heuristics."
+        },
+        {
+          "file_path": "docs/platform/datasets_workflow.mdx",
+          "explanation": "This document contains information on managing datasets relevant to evaluations."
+        }
+      ],
+      "found_answer": true,
+      "confidence": 0.95,
+      "confidence_explanation": "The answer is derived from specific sections of the documentation that address test configuration and the absence of heuristics.",
+      "answer_type": "how-to",
+      "followup_questions": [
+        "What specific metrics can I use?",
+        "Can I set custom conditions for tests?"
+      ],
+      "checks": [
+        {
+          "rule": "Answer based solely on documented knowledge",
+          "passed": true,
+          "explanation": "The response is entirely based on the retrieved documentation."
+        },
+        {
+          "rule": "Include relevant references",
+          "passed": true,
+          "explanation": "References to the relevant documents are provided."
+        },
+        {
+          "rule": "Answer is clear and actionable",
+          "passed": true,
+          "explanation": "The instructions are clear and include code examples."
+        }
+      ]
+    },
+    "tools": [
+      {
+        "name": "search",
+        "args": "{\"query\":\"Tests with no heuristics\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/library/tests.mdx\"}"
+      },
+      {
+        "name": "get_file",
+        "args": "{\"filename\":\"docs/platform/datasets_workflow.mdx\"}"
+      }
+    ],
+    "cost": 0.00120735
+  }
+]
